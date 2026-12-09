@@ -6,6 +6,8 @@
 <title>True Happi | Care behind every smile</title>
 <meta name="description" content="Happi Mix and Happi Yum from True Happi. Care behind every smile.">
 <link rel="icon" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/box-mix.webp">
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Anton&family=Montserrat:wght@800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -16,7 +18,8 @@
 <link rel="stylesheet" href="travel.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="on-hero">
+<script>if(scrollY>40)document.body.classList.remove("on-hero")</script>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <symbol id="cloud" viewBox="0 0 120 76"><path d="M30 72A24 24 0 0 1 26 24.3A32 32 0 0 1 86 22A25 25 0 0 1 92 72Z"/></symbol>

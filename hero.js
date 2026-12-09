@@ -402,5 +402,9 @@
     startProgress();
     // a later layout change (rotation, fonts) needs no work: positions are CSS, only offsets are in px
   });
-  document.fonts?.ready.then(() => document.fonts.load('400 100px Anton').catch(() => {}));
+  // fade the stage in once slide 1 is decoded and Anton is loaded (never later than 2 s)
+  const show = () => document.documentElement.classList.add('hs-shown');
+  const safety = setTimeout(show, 2000);
+  Promise.all([...root.querySelectorAll('.hs-slide.is-active img')].map((i) => i.decode().catch(() => {})),
+    document.fonts ? document.fonts.load('400 100px Anton').catch(() => {}) : null).then(() => { clearTimeout(safety); show(); });
 })();

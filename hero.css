@@ -72,18 +72,19 @@ html:not(.js) .hs-ctl{display:none}
 /* video mode: landscape desktop only. Four short clips (two idle loops, two transitions) are stacked
    and swapped on frame boundaries. hero.js adds html.hs-vid-off if the clips cannot load, which
    brings the layered slides back. --vz crops the clip a little so its baked-in UI sits off screen. */
-.hs-vid{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
-  background:#2b1457 url(assets/hero/clips/mix-poster.jpg) center/cover no-repeat}
-.hs-vid[data-cur=yum]{background-image:url(assets/hero/clips/yum-poster.jpg)}
+.hs-vid{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:#2b1457}
+/* video mode is OPT-IN: only an html.hs-vid-on class (set by a head script when video is enabled) shows it */
+html.hs-vid-on .hs-vid{background:#2b1457 url(assets/hero/clips/mix-poster.jpg) center/cover no-repeat}
+html.hs-vid-on .hs-vid[data-cur=yum]{background-image:url(assets/hero/clips/yum-poster.jpg)}
 .hs-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
   transform:scale(var(--vz,1.3));transform-origin:50% var(--vo,36%);visibility:hidden;pointer-events:none;background:transparent}
 .hs-vid video.on{visibility:visible}
 .hs-vid video.top{z-index:2}
 @media (min-width:900px) and (min-aspect-ratio:5/4) and (prefers-reduced-motion:no-preference){
-  html.js:not(.hs-vid-off) .hs-vid{display:block}
-  html.js:not(.hs-vid-off) .hs-stage{visibility:hidden}
+  html.hs-vid-on .hs-vid{display:block}
+  html.hs-vid-on .hs-stage{visibility:hidden}
   /* the clip already contains a copy of this card, so the real one is slightly more opaque to cover it */
-  html.js:not(.hs-vid-off) .hs-card{background:rgba(40,22,74,.42);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+  html.hs-vid-on .hs-card{background:rgba(40,22,74,.42);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
 }
 
 /* header floats over the hero, then turns cream again */
@@ -143,3 +144,10 @@ body.on-hero .shop-btn{background:var(--cream);color:var(--navy)}
 @media (max-width:759px){.hs-cta{flex-direction:column;gap:.7rem;bottom:1.1rem}.hs-peek{font-size:1.2rem}}
 /* the glass header buttons must not leak into the cart dialog */
 body.on-hero dialog .icon-btn{background:#fff;border-color:var(--navy);color:var(--navy)}
+
+/* no half-built hero on load: the purple is already there, the stage fades in once slide 1 is ready (hero.js adds hs-shown) */
+html.js .hs{background:#2b1457}
+.hs-stage{transition:opacity .25s ease}
+html.js:not(.hs-shown) .hs-stage{opacity:0}
+.hs-cta{transition:opacity .25s ease}
+html.js:not(.hs-shown) .hs-cta{opacity:0}
