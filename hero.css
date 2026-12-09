@@ -1,0 +1,145 @@
+/* Hero slider: every moving layer is its own element. GSAP moves the outer wrapper
+   (x, y, rotation, scale, opacity); mouse parallax moves .hs-par; idle floating lives on
+   the innermost wrapper, so none of the three ever fights another. */
+.hs{--accent:#CDB4F0;position:relative;z-index:0;isolation:isolate;overflow:hidden;
+  height:100vh;height:100svh;min-height:540px;margin-top:calc(var(--hh) * -1);
+  color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#2b1457}
+@media (max-width:899px){.hs{height:calc(100vh - var(--bar));height:calc(100svh - var(--bar))}}
+.hs-stage,.hs-slide{position:absolute;inset:0}
+.hs-slide{overflow:hidden}
+html:not(.hs-ready) .hs-slide:not(.is-active){visibility:hidden}
+.hs-slide > *{position:absolute;pointer-events:none}
+
+/* 1 background: gradient and glow only */
+.hs-bg{inset:0;z-index:0}
+.hs-slide[data-slide=mix] .hs-bg{background:radial-gradient(ellipse 70% 65% at 50% 42%,#7a4cc0 0%,#4b2a86 48%,#26124d 100%)}
+.hs-slide[data-slide=yum] .hs-bg{background:radial-gradient(ellipse 70% 65% at 55% 38%,#e9a73f 0%,#b9680f 46%,#4d2305 100%)}
+.hs-glow{left:50%;top:48%;width:70vw;height:70vw;max-width:1100px;max-height:1100px;translate:-50% -50%;z-index:1;border-radius:50%;filter:blur(60px)}
+.hs-slide[data-slide=mix] .hs-glow{background:radial-gradient(closest-side,rgba(190,150,255,.6),rgba(190,150,255,0))}
+.hs-slide[data-slide=yum] .hs-glow{background:radial-gradient(closest-side,rgba(255,196,90,.65),rgba(255,196,90,0))}
+
+/* 2 giant headline, behind the box */
+.hs-head{left:0;right:0;text-align:center;top:45%;margin-top:-.45em;z-index:2;white-space:nowrap;
+  font:400 22.5vw/.9 'Anton','Bebas Neue','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.hs-slide[data-slide=mix] .hs-head{color:#e1d5f6}
+.hs-slide[data-slide=yum] .hs-head{color:#fff0d9}
+.hs-head span{display:inline}
+
+/* 3 splash */
+.hs-splash{left:50%;top:50%;width:min(50vw,820px);translate:-50% -50%;z-index:3}
+.hs-splash img{display:block;width:100%;height:auto;opacity:.88;animation:hsBreathe 5s ease-in-out infinite alternate}
+
+/* 4 back ingredients, 5 box, 6 front ingredients */
+.hs-layer{inset:0}
+.hs-back{z-index:4}
+.hs-front{z-index:6}
+.hs-layer .hs-item{position:absolute;left:var(--l);top:var(--t);width:var(--w);translate:-50% -50%}
+.hs-item img,.hs-box img{display:block;width:100%;height:auto;max-width:none}
+.hs-item img{filter:none}
+.hs-bowl{--l:30%;--t:77%;--w:21vw}
+.hs-box{left:50%;top:56%;width:min(24vw,calc(52vh / 1.29));translate:-50% -50%;z-index:5}
+.hs-box img{filter:none}
+/* soft shadow under the box, drawn once */
+.hs-box::after{content:"";position:absolute;left:8%;right:-6%;bottom:-3%;height:9%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0))}
+.hs-par{will-change:transform}
+
+/* idle motion */
+.hs-float{animation:hsFloat 4s ease-in-out infinite alternate}
+.hs-drift{animation:hsDrift 7s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes hsFloat{to{transform:translateY(-8px)}}
+@keyframes hsDrift{from{transform:translate(-4px,2px) rotate(-1.5deg)}to{transform:translate(5px,-5px) rotate(2deg)}}
+@keyframes hsBreathe{to{transform:scale(1.035)}}
+
+/* fixed UI */
+.hs-card{position:absolute;left:clamp(14px,2.2vw,32px);bottom:clamp(16px,3.6vh,34px);z-index:10;display:flex;align-items:center;gap:.7rem;
+  padding:.6rem;border-radius:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.hs-card-text{display:flex;gap:.6rem}
+.hs-chip{display:grid;place-items:center;align-content:center;gap:.1rem;min-width:7rem;min-height:5.2rem;padding:.55rem .8rem;border-radius:18px;
+  background:rgba(255,255,255,.16);color:#fff;text-align:center;font:600 1rem/1.15 'Nunito',sans-serif}
+.hs-chip b{font:600 2rem/1 var(--head)}
+.hs-add{border:0;border-radius:99px;padding:.9rem 1.5rem;background:#fff;color:var(--navy);font:700 1rem var(--head);cursor:pointer;white-space:nowrap}
+.hs-spark{position:absolute;right:clamp(70px,9.4vw,140px);bottom:clamp(90px,17vh,150px);width:clamp(30px,3.6vw,52px);height:auto;z-index:10;fill:var(--accent);opacity:.7;pointer-events:none}
+.hs-ctl{position:absolute;right:clamp(14px,2.2vw,32px);bottom:clamp(16px,3.6vh,34px);z-index:10;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;width:7.6rem}
+.hs-arrow{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,246,230,.92);color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.hs-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hs-prog{flex:0 0 100%;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.hs-prog i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+html:not(.js) .hs-ctl{display:none}
+.hs.dragging{cursor:grabbing}
+.hs.dragging *{pointer-events:none}
+
+/* video mode: landscape desktop only. Four short clips (two idle loops, two transitions) are stacked
+   and swapped on frame boundaries. hero.js adds html.hs-vid-off if the clips cannot load, which
+   brings the layered slides back. --vz crops the clip a little so its baked-in UI sits off screen. */
+.hs-vid{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+  background:#2b1457 url(assets/hero/clips/mix-poster.jpg) center/cover no-repeat}
+.hs-vid[data-cur=yum]{background-image:url(assets/hero/clips/yum-poster.jpg)}
+.hs-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
+  transform:scale(var(--vz,1.3));transform-origin:50% var(--vo,36%);visibility:hidden;pointer-events:none;background:transparent}
+.hs-vid video.on{visibility:visible}
+.hs-vid video.top{z-index:2}
+@media (min-width:900px) and (min-aspect-ratio:5/4) and (prefers-reduced-motion:no-preference){
+  html.js:not(.hs-vid-off) .hs-vid{display:block}
+  html.js:not(.hs-vid-off) .hs-stage{visibility:hidden}
+  /* the clip already contains a copy of this card, so the real one is slightly more opaque to cover it */
+  html.js:not(.hs-vid-off) .hs-card{background:rgba(40,22,74,.42);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+}
+
+/* header floats over the hero, then turns cream again */
+.header{transition:background-color .3s}
+body.on-hero .header{background:transparent}
+body.on-hero .icon-btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);color:#fff}
+body.on-hero .shop-btn{background:var(--cream);color:var(--navy)}
+@media (min-width:900px){
+  body.on-hero #nav{gap:.2rem;padding:.3rem;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  body.on-hero #nav a{color:#fff;padding:.5rem 1.1rem}
+  body.on-hero #nav a:hover{background:rgba(255,255,255,.2)}
+}
+
+/* phones */
+@media (max-width:759px){
+  .hs-head{top:31%;margin-top:-.92em;font-size:30vw;line-height:.92;text-align:center}
+  .hs-head span{display:block}
+  .hs-splash{width:100vw;top:56%}
+  .hs-layer .hs-item{left:var(--ml,var(--l));top:var(--mt,var(--t));width:var(--mw,var(--w))}
+  .hs-bowl{--ml:26%;--mt:73%;--mw:38vw}
+  .hs-box{top:58%;width:min(46vw,calc(33vh / 1.29))}
+  .hs-card{left:10px;right:10px;bottom:10px;padding:.4rem;gap:.4rem;border-radius:20px}
+  .hs-card-text{flex:1;gap:.4rem}
+  .hs-chip{flex:1;min-width:0;min-height:0;padding:.4rem .4rem;font-size:.7rem;border-radius:14px}
+  .hs-chip b{font-size:1.1rem}
+  .hs-add{padding:.7rem .9rem;font-size:.82rem}
+  .hs-ctl{right:12px;bottom:84px;width:auto;flex-wrap:nowrap;align-items:center}
+  .hs-arrow{width:38px;height:38px}
+  .hs-arrow svg{width:18px;height:18px}
+  .hs-prog{position:absolute;left:0;right:0;bottom:-8px;flex:none}
+  .hs-spark{right:auto;left:14px;bottom:auto;top:26%;width:24px}
+}
+@media (min-width:760px) and (max-width:899px){
+  .hs-head{font-size:24vw}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hs{min-height:420px}
+  .hs-card{transform-origin:0 100%;scale:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  .hs-float,.hs-drift,.hs-splash img{animation:none}
+}
+/* bowl-happi-*.webp files are no longer in assets/: hide until they are restored */
+.hs-bowl{display:none!important}
+/* placeholder splash artwork removed until real splash PNGs are supplied */
+.hs-splash{display:none!important}
+.hs-spark{display:none!important}
+.hs-ctl{display:none!important}
+.hs-card{display:none!important}
+.hs-layer{display:none!important}
+
+/* hero call to action: main button + a quiet link, bottom centre */
+.hs-cta{position:absolute;z-index:6;left:50%;bottom:clamp(1.2rem,5vh,2.6rem);translate:-50% 0;display:flex;align-items:center;gap:1.4rem;white-space:nowrap}
+.hs-cta .btn{font-size:clamp(1rem,1.4vw,1.2rem);padding:.8em 2em}
+.hs-peek{color:#fff;font:700 1.15rem/1 var(--script);text-decoration:underline;text-underline-offset:5px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+@media (max-width:759px){.hs-cta{flex-direction:column;gap:.7rem;bottom:1.1rem}.hs-peek{font-size:1.2rem}}
+/* the glass header buttons must not leak into the cart dialog */
+body.on-hero dialog .icon-btn{background:#fff;border-color:var(--navy);color:var(--navy)}

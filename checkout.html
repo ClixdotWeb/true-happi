@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | True Happi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body class="co">
+
+<header class="co-head">
+  <a class="logo" href="index.html"><img src="assets/logo.png" alt="True Happi, True Family Joy" width="967" height="616"></a>
+  <a class="co-back" href="index.html#pick">&larr; Back to shop</a>
+</header>
+
+<main class="co-main">
+  <h1>Checkout</h1>
+
+  <div class="co-empty" id="empty" hidden>
+    <p>Your basket is empty. Pick your Happi!</p>
+    <a class="btn btn-orange" href="index.html#pick">Pick your Happi</a>
+  </div>
+
+  <div class="co-grid" id="grid">
+    <form class="co-form" id="form" novalidate>
+      <fieldset>
+        <legend>Contact</legend>
+        <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="row">
+          <div class="f"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digits" required></div>
+          <div class="f"><label for="email">Email <small>(optional)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Delivery address</legend>
+        <div class="f"><label for="addr">House, street, area</label><input id="addr" name="addr" autocomplete="street-address" required></div>
+        <div class="row">
+          <div class="f"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="f"><label for="state">State</label><input id="state" name="state" autocomplete="address-level1" required></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="pin">PIN code</label><input id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" placeholder="6 digits" required></div>
+          <div class="f"><label for="note">Note <small>(optional)</small></label><input id="note" name="note"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <label class="pay"><input type="radio" name="pay" value="cod" checked> <span>Cash on delivery</span></label>
+        <label class="pay off"><input type="radio" name="pay" value="online" disabled> <span>Pay online <small>(not connected yet)</small></span></label>
+      </fieldset>
+
+      <p class="co-error" id="error" role="alert" hidden></p>
+      <button class="btn btn-orange co-place" type="submit">Place order</button>
+    </form>
+
+    <aside class="co-sum" aria-labelledby="sumTitle">
+      <h2 id="sumTitle">Your order</h2>
+      <ul id="lines"></ul>
+      <dl>
+        <div><dt>Subtotal</dt><dd id="sub"></dd></div>
+        <div><dt>Delivery</dt><dd>To be confirmed</dd></div>
+        <div class="tot"><dt>Total</dt><dd id="tot"></dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <section class="co-done" id="done" hidden aria-live="polite">
+    <h2>Thank you!</h2>
+    <p><b>This is a demo.</b> Online ordering is not connected yet, so nothing was sent and no payment was taken.</p>
+    <p id="doneName"></p>
+    <a class="btn btn-orange" href="index.html">Back to True Happi</a>
+  </section>
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>

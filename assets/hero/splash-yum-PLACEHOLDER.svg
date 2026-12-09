@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" width="800" height="720">
+<!-- PLACEHOLDER: stand-in for a transparent milk-and-flour splash PNG. Replace with the real artwork (same name or update hero markup). -->
+<defs>
+ <radialGradient id="y" cx="50%" cy="60%" r="65%"><stop offset="0" stop-color="#FFF1DA"/><stop offset=".7" stop-color="#F3DDB8"/><stop offset="1" stop-color="#E0BC85"/></radialGradient>
+</defs>
+<g fill="url(#y)" opacity=".94">
+ <path d="M70 540C40 400 110 310 200 268 262 238 250 176 304 124 336 92 368 124 356 166 346 206 386 224 426 192 474 152 524 66 604 52 666 44 706 92 666 132 626 172 654 214 694 256 746 308 764 432 744 534 704 650 560 692 402 692 244 692 100 654 70 540Z"/>
+ <path d="M238 330C170 280 150 210 188 160 214 126 252 150 244 196 238 236 270 262 300 282Z"/>
+ <path d="M560 300C640 262 690 190 664 132 650 100 612 112 618 156 624 196 590 232 548 252Z"/>
+ <path d="M420 200C410 130 440 70 480 40 500 26 520 44 508 70 494 100 480 140 470 196Z"/>
+</g>
+<g fill="#FFF1DA" opacity=".9"><circle cx="150" cy="160" r="14"/><circle cx="112" cy="214" r="8"/><circle cx="640" cy="96" r="16"/><circle cx="700" cy="170" r="9"/><circle cx="330" cy="70" r="10"/><circle cx="560" cy="30" r="7"/><circle cx="90" cy="420" r="9"/><circle cx="740" cy="360" r="11"/></g>
+<path d="M170 520C200 430 280 380 380 372" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+<path d="M600 470C628 420 660 380 690 336" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"/>
+</svg>

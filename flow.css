@@ -1,0 +1,28 @@
+/* Scroll flow: the sections after the hero (Pick, Promise, Gift, How, Footer) move with the scroll.
+   Everything animated here is moved by GSAP (transform and opacity only), so there are no CSS
+   transitions or animations on those elements. Static layout shows without JS or with reduced motion. */
+
+/* floating ingredients behind a section; parallax drift is added by flow.js */
+.flow-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.flow-deco img{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;max-width:none;will-change:transform;
+  margin:calc(var(--w) / -2) 0 0 calc(var(--w) / -2)}
+.pick,.how,.gift-wrap{position:relative}
+.pick{overflow:clip}
+.how{overflow:clip}
+.pick > :not(.flow-deco),.how > :not(.flow-deco){position:relative;z-index:1}
+@media (max-width:759px){.flow-deco .d-m{display:none}}
+
+/* soft organic blob behind each product box (its outline morphs with the scroll) */
+.card-box{position:relative}
+.card-box .box{position:relative;z-index:1}
+.flow-blob{position:absolute;left:50%;top:56%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;z-index:0;pointer-events:none;overflow:visible}
+.flow-blob path{fill:rgba(255,255,255,.3)}
+.arch.yum .flow-blob path{fill:rgba(255,255,255,.42)}
+
+/* words and icons of the promise sentence */
+.fw{display:inline-block;will-change:transform}
+.promise .big .fw{vertical-align:baseline}
+
+.how .petal{will-change:transform}
+.footer .stickers li{will-change:transform}
+.flow-deco{display:none!important}

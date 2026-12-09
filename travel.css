@@ -1,0 +1,36 @@
+/* Travelling product: one fixed layer above the page (below the header and the Shop Now bar).
+   Everything moved by travel.js is transform / opacity only. */
+.tr{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.tr-box,.tr-comp{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+.tr-box{width:300px}
+.tr-fly{position:relative}
+.tr-bob{animation:trBob 5.5s ease-in-out infinite}
+.tr-bob img{display:block;width:100%;height:auto}
+.tr-shadow{position:absolute;left:6%;right:-4%;bottom:-5%;height:11%;z-index:-1;background:radial-gradient(closest-side,rgba(35,31,85,.38),rgba(35,31,85,0))}
+.tr-comp img{display:block;width:100%;height:auto}
+@keyframes trBob{50%{transform:translateY(-7px)}}
+
+/* hand-over: the real images are hidden only while the travelling box stands in for them */
+html.tr-fly .hs-box{visibility:hidden}
+html.tr-pm .pick .arch.mix .card-box .box,html.tr-py .pick .arch.yum .card-box .box{visibility:hidden}
+html.tr-sm #happi-mix .story-box .box,html.tr-sy #happi-yum .story-box .box{visibility:hidden}
+
+/* landing marks (invisible); the box centre lands on the centre of each one */
+.tr-t{position:absolute;visibility:hidden;pointer-events:none;width:var(--tw);height:calc(var(--tw) * 1.29)}
+.promise,.footer,.gift-wrap,.how{position:relative}
+.tr-t.t-promise{--tw:clamp(72px,min(11vw,calc((100vw - 960px)/2 - 40px)),170px);
+  left:min(calc(50% + 500px),calc(100% - var(--tw) - 8px));top:calc(50% - var(--tw) * .645)}
+.tr-t.t-gift{--tw:clamp(72px,min(10vw,calc((100vw - 1000px)/2 - 40px)),150px);
+  left:max(8px,calc(50% - 510px - var(--tw)));top:18%}
+.tr-t.t-how{--tw:clamp(72px,min(9vw,calc((100vw - 960px)/2 - 40px)),140px);
+  left:min(calc(50% + 500px),calc(100% - var(--tw) - 8px));top:34%}
+.tr-t.t-footer{--tw:clamp(64px,8vw,110px)}
+@media (max-width:759px){
+  .tr-t{--tw:72px!important}
+  .tr-t.t-promise{left:calc(50% - 36px);top:-.9rem}
+  .tr-t.t-gift{left:calc(50% - 36px);top:-5rem}
+  .tr-t.t-how{left:calc(50% - 36px);top:-.5rem}
+  .tr-t.t-footer{--tw:60px!important}
+}
+.tr-comp{width:54px}
+.tr-comp{display:none!important}
